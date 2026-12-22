@@ -1,0 +1,32 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+        <a class="navbar-brand" href="/">Reservas de espacios</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav me-auto">
+                {% if user.rol == 'Administrador' %}
+                    <li class="nav-item"><a class="nav-link" href="/admin/reservas">Reservas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/admin/espacios">Espacios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/admin/bloqueos">Bloqueos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/admin/usuarios">Usuarios</a></li>
+                {% elseif user %}
+                    <li class="nav-item"><a class="nav-link" href="/espacios">Espacios disponibles</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/reservas/mis-reservas">Mis reservas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/usuarios/password">Cambiar contraseña</a></li>
+                {% endif %}
+            </ul>
+            <div class="d-flex align-items-center gap-2">
+                {% if user %}
+                    <span class="navbar-text">{{ user.nombre }} ({{ user.dni }})</span>
+                    <a class="btn btn-outline-light" id="logout" href="/logout">Cerrar sesión</a>
+                {% else %}
+                    <a class="btn btn-outline-light" href="/login">Iniciar sesión</a>
+                    <a class="btn btn-light" href="/signup">Registrarse</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</nav>

@@ -1,0 +1,12 @@
+{# Recibe totalPaginas, paginaActual y url (hasta "pagina=" incluido) #}
+{% if totalPaginas > 1 %}
+    <nav aria-label="Paginación">
+        <ul class="pagination flex-wrap">
+            {% for i in 1..totalPaginas %}
+                <li class="page-item {% if i == paginaActual %}active{% endif %}">
+                    <a class="page-link" href="{{ url }}{{ i }}">{{ i }}</a>
+                </li>
+            {% endfor %}
+        </ul>
+    </nav>
+{% endif %}

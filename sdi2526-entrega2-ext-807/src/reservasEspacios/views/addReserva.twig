@@ -1,0 +1,24 @@
+{% extends 'base.twig' %}
+
+{% block title %}Reservar espacio{% endblock %}
+
+{% block content %}
+    <h1>Reservar {{ espacio.nombre }}</h1>
+
+    <form method="post" action="/reservas/add/{{ espacio._id }}">
+        <div class="mb-3">
+            <label class="form-label" for="inicio">Inicio</label>
+            <input class="form-control" type="datetime-local" id="inicio" name="inicio" value="{{ reserva.inicio }}">
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="fin">Fin</label>
+            <input class="form-control" type="datetime-local" id="fin" name="fin" value="{{ reserva.fin }}">
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="motivo">Motivo (opcional)</label>
+            <textarea class="form-control" id="motivo" name="motivo">{{ reserva.motivo }}</textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Reservar</button>
+        <a href="/espacios" class="btn btn-secondary">Volver</a>
+    </form>
+{% endblock %}

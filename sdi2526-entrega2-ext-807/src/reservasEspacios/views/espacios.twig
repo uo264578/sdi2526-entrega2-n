@@ -1,0 +1,54 @@
+{% extends 'base.twig' %}
+
+{% block title %}Espacios disponibles{% endblock %}
+
+{% block content %}
+    <h1>Espacios disponibles</h1>
+
+    <form method="get" action="/espacios" class="row g-2 align-items-end mb-3">
+        <div class="col-md-3">
+            <label class="form-label" for="tipo">Tipo</label>
+            <select class="form-select" id="tipo" name="tipo">
+                <option value="">Todos</option>
+                {% for t in tipos %}
+                    <option value="{{ t }}" {% if tipo == t %}selected{% endif %}>{{ t }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label" for="capacidadMinima">Capacidad mínima</label>
+            <input class="form-control" type="number" min="1" id="capacidadMinima" name="capacidadMinima" value="{{ capacidadMinima }}">
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-primary">Filtrar</button>
+            <a href="/espacios" class="btn btn-secondary">Limpiar</a>
+        </div>
+    </form>
+
+    <table class="table table-striped align-middle" id="espacios">
+        <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Tipo</th>
+            <th>Ubicación</th>
+            <th>Capacidad</th>
+            <th>Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for espacio in espacios %}
+            <tr>
+                <td>{{ espacio.nombre }}</td>
+                <td>{{ espacio.tipo }}</td>
+                <td>{{ espacio.ubicacion }}</td>
+                <td>{{ espacio.capacidad }}</td>
+                <td>
+                    <a class="btn btn-info btn-sm" href="/espacios/{{ espacio._id }}">Detalle</a>
+                    <a class="btn btn-warning btn-sm" href="/espacios/{{ espacio._id }}/disponibilidad">Disponibilidad</a>
+                    <a class="btn btn-success btn-sm" href="/reservas/add/{{ espacio._id }}">Reservar</a>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

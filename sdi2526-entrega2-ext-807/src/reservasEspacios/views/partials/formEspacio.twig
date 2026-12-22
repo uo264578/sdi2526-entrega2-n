@@ -1,0 +1,24 @@
+<div class="mb-3">
+    <label class="form-label" for="nombre">Nombre</label>
+    <input class="form-control" type="text" id="nombre" name="nombre" value="{{ espacio.nombre }}">
+</div>
+<div class="mb-3">
+    <label class="form-label" for="tipo">Tipo</label>
+    <select class="form-select" id="tipo" name="tipo">
+        {% for t in tipos %}
+            <option value="{{ t }}" {% if espacio.tipo == t %}selected{% endif %}>{{ t }}</option>
+        {% endfor %}
+    </select>
+</div>
+<div class="mb-3">
+    <label class="form-label" for="ubicacion">Ubicación</label>
+    <input class="form-control" type="text" id="ubicacion" name="ubicacion" value="{{ espacio.ubicacion }}">
+</div>
+<div class="mb-3">
+    <label class="form-label" for="capacidad">Capacidad</label>
+    <input class="form-control" type="number" id="capacidad" name="capacidad" value="{{ espacio.capacidad }}">
+</div>
+<div class="mb-3">
+    <label class="form-label" for="descripcion">Descripción</label>
+    <textarea class="form-control" id="descripcion" name="descripcion">{{ espacio.descripcion }}</textarea>
+</div>

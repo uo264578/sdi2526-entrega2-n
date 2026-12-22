@@ -1,0 +1,62 @@
+{% extends 'base.twig' %}
+
+{% block title %}Listado global de reservas{% endblock %}
+
+{% block content %}
+    <h1>Listado global de reservas</h1>
+
+    <form method="get" action="/admin/reservas" class="row g-2 align-items-end mb-3">
+        <div class="col-md-3">
+            <label class="form-label" for="espacioId">Espacio</label>
+            <select class="form-select" id="espacioId" name="espacioId">
+                <option value="">Todos</option>
+                {% for espacio in espacios %}
+                    <option value="{{ espacio._id }}" {% if espacioId == espacio._id %}selected{% endif %}>
+                        {{ espacio.nombre }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label" for="fechaInicio">Desde</label>
+            <input class="form-control" type="date" id="fechaInicio" name="fechaInicio" value="{{ fechaInicio }}">
+        </div>
+        <div class="col-md-2">
+            <label class="form-label" for="fechaFin">Hasta</label>
+            <input class="form-control" type="date" id="fechaFin" name="fechaFin" value="{{ fechaFin }}">
+        </div>
+        <div class="col-md-5">
+            <button type="submit" class="btn btn-primary">Filtrar</button>
+            <a href="/admin/reservas" class="btn btn-secondary">Limpiar</a>
+            <a href="/admin/reservas/csv?{{ filtros }}" class="btn btn-success" id="exportar">Exportar a CSV</a>
+        </div>
+    </form>
+
+    <p>Total de reservas: <strong id="total">{{ total }}</strong></p>
+
+    <table class="table table-striped" id="reservas">
+        <thead>
+        <tr>
+            <th>Usuario</th>
+            <th>Espacio</th>
+            <th>Inicio</th>
+            <th>Fin</th>
+            <th>Estado</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for reserva in reservas %}
+            <tr>
+                <td>{{ reserva.dniUsuario }}</td>
+                <td>{{ reserva.nombreEspacio }}</td>
+                <td>{{ reserva.inicio|fechaHora }}</td>
+                <td>{{ reserva.fin|fechaHora }}</td>
+                <td>{{ reserva.estado }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    {% set url = '/admin/reservas?' ~ filtros ~ '&pagina=' %}
+    {% include 'partials/paginacion.twig' %}
+{% endblock %}

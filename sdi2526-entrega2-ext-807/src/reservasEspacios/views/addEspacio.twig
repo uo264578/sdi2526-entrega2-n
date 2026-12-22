@@ -1,0 +1,13 @@
+{% extends 'base.twig' %}
+
+{% block title %}Registrar espacio{% endblock %}
+
+{% block content %}
+    <h1>Registrar nuevo espacio</h1>
+
+    <form method="post" action="/admin/espacios/add">
+        {% include 'partials/formEspacio.twig' %}
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <a href="/admin/espacios" class="btn btn-secondary">Volver</a>
+    </form>
+{% endblock %}

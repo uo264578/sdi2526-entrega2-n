@@ -1,0 +1,13 @@
+{% extends 'base.twig' %}
+
+{% block title %}Editar espacio{% endblock %}
+
+{% block content %}
+    <h1>Editar espacio</h1>
+
+    <form method="post" action="/admin/espacios/edit/{{ espacio._id }}">
+        {% include 'partials/formEspacio.twig' %}
+        <button type="submit" class="btn btn-primary">Guardar cambios</button>
+        <a href="/admin/espacios" class="btn btn-secondary">Volver</a>
+    </form>
+{% endblock %}

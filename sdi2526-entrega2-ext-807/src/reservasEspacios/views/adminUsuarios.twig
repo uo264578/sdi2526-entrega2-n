@@ -1,0 +1,31 @@
+{% extends 'base.twig' %}
+
+{% block title %}Usuarios del sistema{% endblock %}
+
+{% block content %}
+    <h1>Usuarios del sistema</h1>
+
+    <table class="table table-striped" id="usuarios">
+        <thead>
+        <tr>
+            <th>DNI</th>
+            <th>Nombre</th>
+            <th>Apellidos</th>
+            <th>Rol</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for usuario in usuarios %}
+            <tr>
+                <td>{{ usuario.dni }}</td>
+                <td>{{ usuario.nombre }}</td>
+                <td>{{ usuario.apellidos }}</td>
+                <td>{{ usuario.rol }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    {% set url = '/admin/usuarios?pagina=' %}
+    {% include 'partials/paginacion.twig' %}
+{% endblock %}

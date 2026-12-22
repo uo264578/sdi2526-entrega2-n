@@ -1,0 +1,26 @@
+#!/usr/bin/env node
+
+const app = require('../../../../../../../../Downloads/sdi2526-entrega2-ext-807/sdi2526-entrega2-ext-807/app');
+const config = require('../../../../../../../../Downloads/sdi2526-entrega2-ext-807/sdi2526-entrega2-ext-807/config');
+const db = require('../modules/db');
+const poblarBaseDeDatos = require('../modules/datosPrueba');
+const logger = require('../modules/logger')('servidor');
+
+/** Conecta con Mongo, carga los datos de prueba y solo entonces empieza a escuchar. */
+async function arrancar() {
+    await db.conectar();
+    if (config.regenerarDB) {
+        await poblarBaseDeDatos();
+    }
+    app.listen(config.puerto, () =>
+        logger.info(`Aplicación disponible en http://localhost:${config.puerto}`))
+        .on('error', salirConError);
+}
+
+function salirConError(error) {
+    logger.error('No se ha podido arrancar. ¿Está MongoDB en marcha y el puerto libre?', error);
+    process.exitCode = 1;
+    db.cerrar();
+}
+
+arrancar().catch(salirConError);

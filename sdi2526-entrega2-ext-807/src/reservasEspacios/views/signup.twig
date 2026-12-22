@@ -1,0 +1,34 @@
+{% extends 'base.twig' %}
+
+{% block title %}Registro{% endblock %}
+
+{% block content %}
+    <h1>Registro de usuario</h1>
+
+    <form method="post" action="/signup">
+        <div class="mb-3">
+            <label class="form-label" for="dni">DNI</label>
+            <input class="form-control" type="text" id="dni" name="dni" value="{{ dni }}">
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="nombre">Nombre</label>
+            <input class="form-control" type="text" id="nombre" name="nombre" value="{{ nombre }}">
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="apellidos">Apellidos</label>
+            <input class="form-control" type="text" id="apellidos" name="apellidos" value="{{ apellidos }}">
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="password">Contraseña</label>
+            <input class="form-control" type="password" id="password" name="password">
+            <div class="form-text">
+                Entre 12 y 20 caracteres, con mayúscula, minúscula, dígito y carácter especial, sin espacios.
+            </div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="passwordConfirm">Confirmar contraseña</label>
+            <input class="form-control" type="password" id="passwordConfirm" name="passwordConfirm">
+        </div>
+        <button type="submit" class="btn btn-primary">Registrarse</button>
+    </form>
+{% endblock %}

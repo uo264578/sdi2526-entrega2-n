@@ -1,0 +1,32 @@
+{
+  "name": "sdi2526-entrega2-ext-807",
+  "version": "1.0.0",
+  "description": "Gestión de reservas de espacios (SDI 2025/2026)",
+  "private": true,
+  "scripts": {
+    "start": "node ./bin/www",
+    "dev": "nodemon ./bin/www --ignore react-client/ --ignore logs/",
+    "rellenar": "node ./bin/rellenarDB",
+    "cliente:instalar": "npm install --prefix react-client",
+    "cliente": "npm run dev --prefix react-client"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "bootstrap": "^5.3.3",
+    "cors": "^2.8.6",
+    "express": "~4.16.1",
+    "express-session": "^1.18.1",
+    "jsonwebtoken": "^9.0.3",
+    "log4js": "^6.9.1",
+    "mongodb": "^6.16.0",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.1",
+    "twig": "^0.10.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  },
+  "overrides": {
+    "glob": "^15.0.0"
+  }
+}

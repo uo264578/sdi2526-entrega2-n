@@ -1,0 +1,38 @@
+{% extends 'base.twig' %}
+
+{% block title %}Mis reservas{% endblock %}
+
+{% block content %}
+    <h1>Mis reservas</h1>
+
+    <table class="table table-striped align-middle">
+        <thead>
+        <tr>
+            <th>Espacio</th>
+            <th>Inicio</th>
+            <th>Fin</th>
+            <th>Motivo</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for reserva in reservas %}
+            <tr>
+                <td>{{ reserva.nombreEspacio }}</td>
+                <td>{{ reserva.inicio|fechaHora }}</td>
+                <td>{{ reserva.fin|fechaHora }}</td>
+                <td>{{ reserva.motivo }}</td>
+                <td>{{ reserva.estado }}</td>
+                <td>
+                    {% if reserva.estado == 'ACTIVA' %}
+                        <form method="post" action="/reservas/cancelar/{{ reserva._id }}">
+                            <button type="submit" class="btn btn-danger btn-sm">Cancelar</button>
+                        </form>
+                    {% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

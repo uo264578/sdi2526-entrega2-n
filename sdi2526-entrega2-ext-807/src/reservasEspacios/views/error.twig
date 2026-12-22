@@ -1,0 +1,9 @@
+{% extends 'base.twig' %}
+
+{% block title %}Error {{ status }}{% endblock %}
+
+{% block content %}
+    <h1>Error {{ status }}</h1>
+    <div class="alert alert-danger" id="mensajeError">{{ message }}</div>
+    <a href="/" class="btn btn-secondary">Volver al inicio</a>
+{% endblock %}

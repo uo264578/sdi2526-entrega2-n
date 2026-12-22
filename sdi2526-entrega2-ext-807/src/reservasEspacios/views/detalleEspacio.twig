@@ -1,0 +1,21 @@
+{% extends 'base.twig' %}
+
+{% block title %}Detalle del espacio{% endblock %}
+
+{% block content %}
+    <h1>Detalle del espacio</h1>
+
+    <div class="card mb-3">
+        <div class="card-header"><strong id="nombre">{{ espacio.nombre }}</strong></div>
+        <div class="card-body">
+            <p><strong>Tipo:</strong> {{ espacio.tipo }}</p>
+            <p><strong>Ubicación:</strong> {{ espacio.ubicacion }}</p>
+            <p><strong>Capacidad:</strong> {{ espacio.capacidad }}</p>
+            <p class="mb-0"><strong>Descripción:</strong> {{ espacio.descripcion }}</p>
+        </div>
+    </div>
+
+    <a href="/espacios" class="btn btn-secondary">Volver</a>
+    <a href="/espacios/{{ espacio._id }}/disponibilidad" class="btn btn-warning">Consultar disponibilidad</a>
+    <a href="/reservas/add/{{ espacio._id }}" class="btn btn-success">Reservar</a>
+{% endblock %}

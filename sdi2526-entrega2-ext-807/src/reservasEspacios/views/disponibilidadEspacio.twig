@@ -1,0 +1,47 @@
+{% extends 'base.twig' %}
+
+{% block title %}Disponibilidad{% endblock %}
+
+{% block content %}
+    <h1>Disponibilidad de {{ espacio.nombre }}</h1>
+
+    <form method="get" action="/espacios/{{ espacio._id }}/disponibilidad" class="row g-2 align-items-end mb-3">
+        <div class="col-md-3">
+            <label class="form-label" for="fechaInicio">Desde</label>
+            <input class="form-control" type="date" id="fechaInicio" name="fechaInicio" value="{{ fechaInicio }}">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label" for="fechaFin">Hasta</label>
+            <input class="form-control" type="date" id="fechaFin" name="fechaFin" value="{{ fechaFin }}">
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-primary">Consultar</button>
+        </div>
+    </form>
+
+    {% if franjas %}
+        <table class="table" id="franjas">
+            <thead>
+            <tr>
+                <th>Inicio</th>
+                <th>Fin</th>
+                <th>Estado</th>
+                <th>Motivo</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for franja in franjas %}
+                <tr class="{% if franja.estado == 'Disponible' %}table-success{% elseif franja.estado == 'Reservado' %}table-danger{% else %}table-warning{% endif %}">
+                    <td>{{ franja.inicio|fechaHora }}</td>
+                    <td>{{ franja.fin|fechaHora }}</td>
+                    <td>{{ franja.estado }}</td>
+                    <td>{{ franja.motivo }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+
+    <a href="/espacios" class="btn btn-secondary">Volver</a>
+    <a href="/reservas/add/{{ espacio._id }}" class="btn btn-success">Reservar</a>
+{% endblock %}
