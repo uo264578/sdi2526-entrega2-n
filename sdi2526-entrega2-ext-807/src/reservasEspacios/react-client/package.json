@@ -14,7 +14,8 @@
     "bootstrap": "^5.3.3",
     "react": "^19.2.5",
     "react-dom": "^19.2.5",
-    "react-router-dom": "^7.14.2"
+    "react-router-dom": "^7.14.2",
+    "sdi2526-entrega2-ext-807": "file:.."
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

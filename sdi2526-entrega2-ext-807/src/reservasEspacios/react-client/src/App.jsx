@@ -1,11 +1,11 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
-import Navbar from '../../../../../../../../../Downloads/sdi2526-entrega2-ext-n/sdi2526-entrega2-ext-n/react-client/src/components/Navbar.jsx';
-import RutaPrivada from '../../../../../../../../../Downloads/sdi2526-entrega2-ext-n/sdi2526-entrega2-ext-n/react-client/src/components/RutaPrivada.jsx';
-import Login from '../../../../../../../../../Downloads/sdi2526-entrega2-ext-n/sdi2526-entrega2-ext-n/react-client/src/pages/Login.jsx';
-import Reservas from '../../../../../../../../../Downloads/sdi2526-entrega2-ext-n/sdi2526-entrega2-ext-n/react-client/src/pages/Reservas.jsx';
-import CrearReserva from '../../../../../../../../../Downloads/sdi2526-entrega2-ext-n/sdi2526-entrega2-ext-n/react-client/src/pages/CrearReserva.jsx';
-import EditarReserva from '../../../../../../../../../Downloads/sdi2526-entrega2-ext-n/sdi2526-entrega2-ext-n/react-client/src/pages/EditarReserva.jsx';
-import ReservaRecurrente from '../../../../../../../../../Downloads/sdi2526-entrega2-ext-n/sdi2526-entrega2-ext-n/react-client/src/pages/ReservaRecurrente.jsx';
+import Navbar from './components/Navbar.jsx';
+import RutaPrivada from './components/RutaPrivada.jsx';
+import Login from './pages/Login.jsx';
+import Reservas from './pages/Reservas.jsx';
+import CrearReserva from './pages/CrearReserva.jsx';
+import EditarReserva from './pages/EditarReserva.jsx';
+import ReservaRecurrente from './pages/ReservaRecurrente.jsx';
 
 function App() {
     return (
